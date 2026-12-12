@@ -5,6 +5,7 @@ import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -633,7 +634,8 @@ public final class LauncherApp {
                 label.setBackground(isSelected ? new Color(42, 75, 125) : PANEL_LIGHT);
                 label.setForeground(TEXT);
                 label.setBorder(new EmptyBorder(6, 8, 6, 8));
-                if (value instanceof VersionInfo version) {
+                if (value instanceof VersionInfo) {
+                    VersionInfo version = (VersionInfo) value;
                     label.setText("Minecraft " + version.id + "  •  planowana");
                 }
                 return label;
@@ -742,7 +744,13 @@ public final class LauncherApp {
         );
         try (InputStream input = LauncherApp.class.getResourceAsStream("/versions.json")) {
             if (input != null) {
-                String json = new String(input.readAllBytes(), StandardCharsets.UTF_8);
+                ByteArrayOutputStream output = new ByteArrayOutputStream();
+                byte[] buffer = new byte[4096];
+                int read;
+                while ((read = input.read(buffer)) != -1) {
+                    output.write(buffer, 0, read);
+                }
+                String json = new String(output.toByteArray(), StandardCharsets.UTF_8);
                 Matcher matcher = versionPattern.matcher(json);
                 List<VersionInfo> parsed = new ArrayList<>();
                 while (matcher.find()) {
