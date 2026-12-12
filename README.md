@@ -1,52 +1,62 @@
 # ASTRA CLIENT
 
-A modular Minecraft client and launcher designed for independently maintained Minecraft-version adapters.
+A modular Minecraft client and desktop launcher designed for independently maintained Minecraft-version adapters.
 
-> **Development status:** architecture scaffold. No Minecraft version is marked stable or supported until its adapter builds, launches, and passes its compatibility checks.
+> **Development status:** launcher UI preview. The version selector and local preferences work, but Minecraft authentication, installation, launching, and in-game adapters are not implemented yet.
 
-## Project goals
+## Current launcher preview
 
-- Version-aware launcher and selector.
-- Shared client functionality separated from Minecraft-specific code.
-- Independent adapters and dependency sets for each Minecraft version.
-- Automated validation and per-version build jobs.
-- Honest compatibility status: planned, experimental, or stable only after testing.
+The desktop launcher currently includes:
 
-## Supported version targets
+- Dark navy interface with blue/cyan accents.
+- Navigation for Play, Versions, and Settings.
+- All 14 requested Minecraft version targets shown in the selector.
+- A version list that clearly marks every target as **planned**.
+- Locally saved selected version, RAM preference, and graphics profile.
+- A Windows/Linux distribution ZIP produced by GitHub Actions.
 
-The initial target list is maintained in [`config/versions.json`](config/versions.json). At this stage every target is **planned**; this repository does not yet claim working in-game support.
+The Launch Minecraft button is currently informational. It does not start the game yet.
+
+## Minecraft version targets
+
+The target list is maintained in config/versions.json. Every target remains **planned** until its adapter is implemented, built, launched, and tested.
+
+## Build the launcher
+
+GitHub Actions builds the project automatically on pushes to main.
+
+To download the launcher preview:
+1. Open the repository's Actions tab.
+2. Open the latest successful ASTRA CLIENT CI run.
+3. Find Artifacts at the bottom of the run page.
+4. Download astra-client-launcher-preview.
+5. Extract the ZIP and run the launcher script from its bin folder. Java 21 is required.
+
+For a local Gradle build, run: gradle clean build :launcher:distZip
 
 ## Repository layout
 
-```text
-ASTRA-CLIENT/
-├── launcher/                 # Launcher application (future implementation)
-├── common/                   # Minecraft-independent shared code
-├── versions/                 # Version-specific adapters
-├── compatibility/            # Compatibility contracts and helpers
-├── modules/                  # Shared client modules
-├── config/                   # Version registry and launcher defaults
-├── scripts/                  # Repository validation scripts
-└── .github/workflows/        # CI checks
-```
+    ASTRA-CLIENT/
+    ├── launcher/                 # Swing desktop launcher
+    ├── common/                   # Minecraft-independent shared code
+    ├── versions/                 # Future version-specific adapters
+    ├── compatibility/            # Future compatibility contracts
+    ├── modules/                  # Future shared in-game modules
+    ├── config/                   # Version registry and launcher defaults
+    ├── scripts/                  # Repository validation scripts
+    └── .github/workflows/        # CI builds and artifacts
 
 ## Development principles
 
-1. Never share Minecraft-mapped code across versions unless the API is genuinely compatible.
+1. Keep Minecraft-mapped code inside the relevant version adapter.
 2. Keep Minecraft and loader dependencies inside the relevant adapter.
 3. Use the Java runtime/toolchain required by each Minecraft target.
-4. A version is not **stable** merely because its metadata exists.
-5. CI must compile and test each implemented adapter independently.
+4. Never mark a version stable only because its metadata exists.
+5. Compile and test every implemented adapter independently.
 
-## Current milestone
+## Next milestones
 
-This first commit establishes the project structure, version registry, and automated metadata validation. The launcher, Fabric adapters, and in-game modules will be added in later milestones.
-
-## Contributing
-
-When adding a version:
-1. Add its metadata to `config/versions.json`.
-2. Create its adapter under `versions/`.
-3. Declare exact Minecraft, loader, mappings, and API dependencies.
-4. Add a dedicated CI build/test job.
-5. Keep its status as `planned` or `experimental` until tests pass.
+1. Microsoft account authentication.
+2. Minecraft asset, library, and version installation.
+3. Safe game launch with version-specific Java runtime selection.
+4. First in-game adapter, then the remaining version targets.
