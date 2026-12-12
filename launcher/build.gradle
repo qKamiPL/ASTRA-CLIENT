@@ -22,3 +22,9 @@ tasks.named('jar') {
         attributes 'Main-Class': application.mainClass.get()
     }
 }
+
+
+// Compile the desktop launcher for Java 8 so it also runs on older JREs.
+tasks.withType(JavaCompile).configureEach {
+    options.release = 8
+}
