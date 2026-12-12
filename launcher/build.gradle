@@ -1,0 +1,28 @@
+plugins {
+    id 'application'
+}
+
+dependencies {
+    implementation 'com.google.code.gson:gson:2.11.0'
+}
+
+application {
+    mainClass = 'pl.astraclient.launcher.LauncherApp'
+    applicationDefaultJvmArgs = ['-Dfile.encoding=UTF-8']
+}
+
+sourceSets {
+    main {
+        resources {
+            srcDir(rootProject.file('config'))
+            include 'versions.json'
+        }
+    }
+}
+
+tasks.named('jar') {
+    archiveBaseName = 'astra-client-launcher'
+    manifest {
+        attributes 'Main-Class': application.mainClass.get()
+    }
+}
