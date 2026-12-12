@@ -1,6 +1,8 @@
 rootProject.name = 'ASTRA-CLIENT'
 
-// Only Minecraft-independent modules are included initially.
-// Version adapters are included after their exact toolchains and
-// version-specific dependencies have been defined and verified.
+// Launcher UI is independent from Minecraft's version-specific APIs.
 include 'common'
+include 'launcher'
+
+// Version adapters are included only after their exact toolchains and
+// version-specific dependencies have been defined and verified.
