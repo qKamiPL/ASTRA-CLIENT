@@ -1,18 +1,17 @@
 package pl.astraclient.launcher;
 
-import com.google.gson.Gson;
-
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.prefs.Preferences;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public final class LauncherApp {
     private static final Color BG = new Color(9, 13, 23);
@@ -735,13 +734,25 @@ public final class LauncherApp {
     }
 
     private static List<VersionInfo> loadVersions() {
+        Pattern versionPattern = Pattern.compile(
+                "\\{\\s*\"id\"\\s*:\\s*\"([^\"]+)\"\\s*,\\s*"
+                        + "\"status\"\\s*:\\s*\"([^\"]+)\"\\s*,\\s*"
+                        + "\"java\"\\s*:\\s*(\\d+)\\s*,\\s*"
+                        + "\"loader\"\\s*:\\s*\"([^\"]+)\"\\s*}"
+        );
         try (InputStream input = LauncherApp.class.getResourceAsStream("/versions.json")) {
             if (input != null) {
-                Registry registry = new Gson().fromJson(
-                        new InputStreamReader(input, StandardCharsets.UTF_8), Registry.class
-                );
-                if (registry != null && registry.versions != null && !registry.versions.isEmpty()) {
-                    return registry.versions;
+                String json = new String(input.readAllBytes(), StandardCharsets.UTF_8);
+                Matcher matcher = versionPattern.matcher(json);
+                List<VersionInfo> parsed = new ArrayList<>();
+                while (matcher.find()) {
+                    parsed.add(new VersionInfo(
+                            matcher.group(1), matcher.group(2),
+                            Integer.parseInt(matcher.group(3)), matcher.group(4)
+                    ));
+                }
+                if (!parsed.isEmpty()) {
+                    return parsed;
                 }
             }
         } catch (Exception exception) {
@@ -759,10 +770,6 @@ public final class LauncherApp {
             fallback.add(new VersionInfo(id, "planned", java, "Fabric / evaluation"));
         }
         return fallback;
-    }
-
-    private static final class Registry {
-        private List<VersionInfo> versions;
     }
 
     private static final class VersionInfo {
