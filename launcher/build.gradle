@@ -2,10 +2,6 @@ plugins {
     id 'application'
 }
 
-dependencies {
-    implementation 'com.google.code.gson:gson:2.11.0'
-}
-
 application {
     mainClass = 'pl.astraclient.launcher.LauncherApp'
     applicationDefaultJvmArgs = ['-Dfile.encoding=UTF-8']
