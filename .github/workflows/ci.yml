@@ -32,8 +32,8 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-
       - name: Build shared module
-        run: gradle --no-daemon clean build
+        uses: gradle/gradle-build-action@v3
+        with:
+          gradle-version: '8.10.2'
+          arguments: '--no-daemon clean build'
