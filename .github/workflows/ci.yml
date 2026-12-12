@@ -11,8 +11,8 @@ permissions:
   contents: read
 
 jobs:
-  validate:
-    name: Validate project and version registry
+  build:
+    name: Validate and build ASTRA launcher
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -32,8 +32,16 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Build shared module
+      - name: Build launcher and distribution
         uses: gradle/gradle-build-action@v3
         with:
           gradle-version: '8.10.2'
-          arguments: '--no-daemon clean build'
+          arguments: '--no-daemon clean build :launcher:distZip'
+
+      - name: Upload launcher package
+        uses: actions/upload-artifact@v4
+        with:
+          name: astra-client-launcher-preview
+          path: launcher/build/distributions/*.zip
+          if-no-files-found: error
+          retention-days: 14
