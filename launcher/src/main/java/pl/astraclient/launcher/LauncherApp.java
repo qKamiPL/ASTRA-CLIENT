@@ -50,13 +50,13 @@ public final class LauncherApp {
         private final List<VersionInfo> versions = loadVersions();
         private final CardLayout pageLayout = new CardLayout();
         private final JPanel pageCards = new JPanel(pageLayout);
-        private final JLabel footerStatus = new JLabel("ASTRA CLIENT  /  READY");
+        private final JLabel footerStatus = new JLabel("ASTRA CLIENT  /  REDESIGN 2.0");
         private final List<NavButton> navButtons = new ArrayList<NavButton>();
         private HomePage homePage;
         private String selectedVersion;
 
         private LauncherFrame() {
-            super("ASTRA CLIENT");
+            super("ASTRA CLIENT — REDESIGN 2.0 — BUILD 17");
             selectedVersion = preferences.get("selectedVersion", "1.21.11");
             if (findVersion(selectedVersion) == null && !versions.isEmpty()) {
                 selectedVersion = versions.get(versions.size() - 1).id;
@@ -93,7 +93,7 @@ public final class LauncherApp {
             footerStatus.setFont(new Font("Segoe UI", Font.PLAIN, 10));
             footer.add(footerStatus, BorderLayout.WEST);
 
-            JLabel build = new JLabel("VERSION 0.1.0  /  EARLY ACCESS");
+            JLabel build = new JLabel("BUILD 17  /  UI REDESIGN");
             build.setForeground(new Color(101, 119, 146));
             build.setFont(new Font("Segoe UI", Font.BOLD, 9));
             footer.add(build, BorderLayout.EAST);
@@ -113,7 +113,7 @@ public final class LauncherApp {
             JLabel name = new JLabel("ASTRA");
             name.setForeground(WHITE);
             name.setFont(new Font("Segoe UI", Font.BOLD, 16));
-            JLabel product = new JLabel("MINECRAFT CLIENT");
+            JLabel product = new JLabel("REDESIGN 2.0  /  BUILD 17");
             product.setForeground(MUTED);
             product.setFont(new Font("Segoe UI", Font.BOLD, 9));
             brand.add(logo);
@@ -327,7 +327,7 @@ public final class LauncherApp {
                 left.setOpaque(false);
                 left.setLayout(new BoxLayout(left, BoxLayout.Y_AXIS));
 
-                JLabel overline = new JLabel("ASTRA CLIENT  /  EARLY ACCESS");
+                JLabel overline = new JLabel("ASTRA CLIENT  /  REDESIGN 2.0");
                 overline.setForeground(new Color(156, 190, 239));
                 overline.setFont(new Font("Segoe UI", Font.BOLD, 9));
 
