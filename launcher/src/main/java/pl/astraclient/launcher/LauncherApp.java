@@ -211,7 +211,7 @@ public final class LauncherApp {
             addNavigation(sidebar, "◈", "GRAJ", "home");
             addNavigation(sidebar, "▦", "WERSJE", "versions");
             addNavigation(sidebar, "⚙", "USTAWIENIA", "settings");
-            navButtons.get(0).setSelected(true);
+            navButtons.get(0).setNavSelected(true);
 
             sidebar.add(Box.createVerticalGlue());
 
@@ -239,7 +239,7 @@ public final class LauncherApp {
             button.addActionListener(event -> {
                 pageLayout.show(pageCards, page);
                 for (SidebarButton item : navButtons) {
-                    item.setSelected(item == button);
+                    item.setNavSelected(item == button);
                 }
                 footerStatus.setText("READY  /  " + label);
             });
@@ -659,7 +659,7 @@ public final class LauncherApp {
             setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         }
 
-        private void setSelected(boolean selected) {
+        private void setNavSelected(boolean selected) {
             this.selected = selected;
             setForeground(selected ? TEXT : MUTED);
             repaint();
@@ -770,6 +770,16 @@ public final class LauncherApp {
         private String status;
         private int java;
         private String loader;
+
+        private VersionInfo() {
+        }
+
+        private VersionInfo(String id, String status, int java, String loader) {
+            this.id = id;
+            this.status = status;
+            this.java = java;
+            this.loader = loader;
+        }
 
         @Override
         public String toString() {
