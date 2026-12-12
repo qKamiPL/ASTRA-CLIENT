@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "clientName": "ASTRA CLIENT",
+  "versions": [
+    { "id": "1.8.9", "status": "planned", "java": 8, "loader": "Forge-or-LiteLoader-evaluation-required" },
+    { "id": "1.12.2", "status": "planned", "java": 8, "loader": "Forge-or-Fabric-evaluation-required" },
+    { "id": "1.16.5", "status": "planned", "java": 8, "loader": "Fabric" },
+    { "id": "1.18.2", "status": "planned", "java": 17, "loader": "Fabric" },
+    { "id": "1.19.4", "status": "planned", "java": 17, "loader": "Fabric" },
+    { "id": "1.20.1", "status": "planned", "java": 17, "loader": "Fabric" },
+    { "id": "1.20.4", "status": "planned", "java": 17, "loader": "Fabric" },
+    { "id": "1.21", "status": "planned", "java": 21, "loader": "Fabric" },
+    { "id": "1.21.1", "status": "planned", "java": 21, "loader": "Fabric" },
+    { "id": "1.21.4", "status": "planned", "java": 21, "loader": "Fabric" },
+    { "id": "1.21.5", "status": "planned", "java": 21, "loader": "Fabric" },
+    { "id": "1.21.8", "status": "planned", "java": 21, "loader": "Fabric" },
+    { "id": "1.21.10", "status": "planned", "java": 21, "loader": "Fabric" },
+    { "id": "1.21.11", "status": "planned", "java": 21, "loader": "Fabric" }
+  ]
+}
