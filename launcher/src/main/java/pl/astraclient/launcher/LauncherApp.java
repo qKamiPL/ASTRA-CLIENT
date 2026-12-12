@@ -15,15 +15,15 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public final class LauncherApp {
-    private static final Color BG = new Color(9, 13, 23);
-    private static final Color SIDEBAR = new Color(12, 18, 31);
-    private static final Color PANEL = new Color(17, 25, 42);
-    private static final Color PANEL_LIGHT = new Color(22, 32, 52);
-    private static final Color LINE = new Color(37, 51, 76);
-    private static final Color TEXT = new Color(238, 243, 255);
-    private static final Color MUTED = new Color(139, 154, 181);
-    private static final Color BLUE = new Color(65, 133, 255);
-    private static final Color CYAN = new Color(66, 207, 240);
+    private static final Color BG = new Color(7, 11, 20);
+    private static final Color SIDEBAR = new Color(9, 15, 27);
+    private static final Color PANEL = new Color(13, 21, 36);
+    private static final Color PANEL_LIGHT = new Color(18, 30, 50);
+    private static final Color LINE = new Color(30, 45, 68);
+    private static final Color TEXT = new Color(240, 244, 252);
+    private static final Color MUTED = new Color(133, 148, 173);
+    private static final Color BLUE = new Color(75, 135, 255);
+    private static final Color CYAN = new Color(91, 178, 255);
 
     private LauncherApp() {
     }
@@ -44,7 +44,7 @@ public final class LauncherApp {
         private final List<VersionInfo> versions = loadVersions();
         private final CardLayout pageLayout = new CardLayout();
         private final JPanel pageCards = new JPanel(pageLayout);
-        private final JLabel footerStatus = new JLabel("READY  /  ASTRA CLIENT UI PREVIEW");
+        private final JLabel footerStatus = new JLabel("ASTRA CLIENT  •  READY");
         private final List<SidebarButton> navButtons = new ArrayList<>();
         private HomePage homePage;
         private String selectedVersion;
@@ -83,9 +83,9 @@ public final class LauncherApp {
                     new EmptyBorder(9, 20, 9, 20)
             ));
             footerStatus.setForeground(new Color(116, 137, 171));
-            footerStatus.setFont(new Font("Segoe UI", Font.PLAIN, 10));
+            footerStatus.setFont(new Font("Segoe UI", Font.PLAIN, 11));
             footer.add(footerStatus, BorderLayout.WEST);
-            JLabel build = new JLabel("BUILD 0.1.0  •  PREVIEW");
+            JLabel build = new JLabel("ASTRA 0.1.0  /  PREVIEW");
             build.setForeground(new Color(116, 137, 171));
             build.setFont(new Font("Segoe UI", Font.BOLD, 10));
             footer.add(build, BorderLayout.EAST);
@@ -112,7 +112,7 @@ public final class LauncherApp {
             JLabel title = new JLabel("ASTRA CLIENT");
             title.setForeground(TEXT);
             title.setFont(new Font("Segoe UI", Font.BOLD, 12));
-            JLabel preview = new JLabel("DEVELOPMENT PREVIEW");
+            JLabel preview = new JLabel("MINECRAFT CLIENT");
             preview.setForeground(MUTED);
             preview.setFont(new Font("Segoe UI", Font.PLAIN, 9));
             brand.add(mark);
@@ -182,29 +182,42 @@ public final class LauncherApp {
             JPanel sidebar = new JPanel();
             sidebar.setLayout(new BoxLayout(sidebar, BoxLayout.Y_AXIS));
             sidebar.setBackground(SIDEBAR);
-            sidebar.setPreferredSize(new Dimension(218, 100));
+            sidebar.setPreferredSize(new Dimension(214, 100));
             sidebar.setBorder(BorderFactory.createMatteBorder(0, 0, 0, 1, LINE));
 
             JPanel logo = new JPanel();
             logo.setOpaque(false);
             logo.setLayout(new BoxLayout(logo, BoxLayout.Y_AXIS));
-            logo.setBorder(new EmptyBorder(28, 22, 25, 18));
+            logo.setBorder(new EmptyBorder(27, 21, 30, 18));
+            logo.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+            JPanel brandLine = new JPanel(new FlowLayout(FlowLayout.LEFT, 9, 0));
+            brandLine.setOpaque(false);
+            JLabel mark = new JLabel("A");
+            mark.setHorizontalAlignment(SwingConstants.CENTER);
+            mark.setOpaque(true);
+            mark.setBackground(BLUE);
+            mark.setForeground(Color.WHITE);
+            mark.setFont(new Font("Segoe UI", Font.BOLD, 17));
+            mark.setPreferredSize(new Dimension(32, 32));
             JLabel name = new JLabel("ASTRA");
             name.setForeground(TEXT);
-            name.setFont(new Font("Segoe UI", Font.BOLD, 25));
+            name.setFont(new Font("Segoe UI", Font.BOLD, 23));
+            brandLine.add(mark);
+            brandLine.add(name);
+
             JLabel sub = new JLabel("CLIENT PLATFORM");
             sub.setForeground(MUTED);
             sub.setFont(new Font("Segoe UI", Font.BOLD, 9));
-            logo.add(name);
-            logo.add(Box.createVerticalStrut(3));
+            sub.setBorder(new EmptyBorder(8, 2, 0, 0));
+            logo.add(brandLine);
             logo.add(sub);
-            logo.setAlignmentX(Component.LEFT_ALIGNMENT);
             sidebar.add(logo);
 
-            JLabel section = new JLabel("NAWIGACJA");
-            section.setForeground(new Color(91, 109, 139));
+            JLabel section = new JLabel("WORKSPACE");
+            section.setForeground(new Color(91, 110, 139));
             section.setFont(new Font("Segoe UI", Font.BOLD, 9));
-            section.setBorder(new EmptyBorder(10, 23, 10, 0));
+            section.setBorder(new EmptyBorder(7, 22, 12, 0));
             section.setAlignmentX(Component.LEFT_ALIGNMENT);
             sidebar.add(section);
 
@@ -215,21 +228,32 @@ public final class LauncherApp {
 
             sidebar.add(Box.createVerticalGlue());
 
-            JPanel info = new JPanel();
-            info.setLayout(new BoxLayout(info, BoxLayout.Y_AXIS));
-            info.setOpaque(false);
-            info.setBorder(new EmptyBorder(14, 17, 18, 17));
-            JLabel status = new JLabel("●  SYSTEM ONLINE");
-            status.setForeground(new Color(85, 205, 157));
+            JPanel bottomCard = new JPanel();
+            bottomCard.setLayout(new BoxLayout(bottomCard, BoxLayout.Y_AXIS));
+            bottomCard.setBackground(new Color(13, 23, 39));
+            bottomCard.setBorder(BorderFactory.createCompoundBorder(
+                    BorderFactory.createLineBorder(LINE),
+                    new EmptyBorder(13, 13, 13, 13)
+            ));
+            bottomCard.setAlignmentX(Component.LEFT_ALIGNMENT);
+            bottomCard.setMaximumSize(new Dimension(180, 90));
+
+            JLabel status = new JLabel("●  SYSTEM READY");
+            status.setForeground(new Color(104, 210, 165));
             status.setFont(new Font("Segoe UI", Font.BOLD, 9));
-            JLabel note = new JLabel("<html><div style='width:155px'>Interfejs launchera jest w trakcie budowy. Obsługa gry pojawi się w kolejnych etapach.</div></html>");
-            note.setForeground(MUTED);
-            note.setFont(new Font("Segoe UI", Font.PLAIN, 10));
-            info.add(status);
-            info.add(Box.createVerticalStrut(9));
-            info.add(note);
-            info.setAlignmentX(Component.LEFT_ALIGNMENT);
-            sidebar.add(info);
+            JLabel version = new JLabel("ASTRA  /  BUILD 0.1.0");
+            version.setForeground(MUTED);
+            version.setFont(new Font("Segoe UI", Font.PLAIN, 9));
+            bottomCard.add(status);
+            bottomCard.add(Box.createVerticalStrut(7));
+            bottomCard.add(version);
+
+            JPanel bottomWrap = new JPanel(new BorderLayout());
+            bottomWrap.setOpaque(false);
+            bottomWrap.setBorder(new EmptyBorder(0, 16, 18, 16));
+            bottomWrap.add(bottomCard, BorderLayout.CENTER);
+            bottomWrap.setAlignmentX(Component.LEFT_ALIGNMENT);
+            sidebar.add(bottomWrap);
             return sidebar;
         }
 
@@ -299,67 +323,109 @@ public final class LauncherApp {
             private final JComboBox<VersionInfo> versionPicker = new JComboBox<>(versions.toArray(new VersionInfo[0]));
 
             private HomePage() {
-                setLayout(new BorderLayout(0, 22));
+                setLayout(new BorderLayout(0, 25));
                 setBackground(BG);
-                setBorder(new EmptyBorder(30, 34, 28, 34));
+                setBorder(new EmptyBorder(34, 36, 30, 36));
 
                 JPanel heading = new JPanel();
                 heading.setOpaque(false);
                 heading.setLayout(new BoxLayout(heading, BoxLayout.Y_AXIS));
-                JLabel eyebrow = new JLabel("TWOJE CENTRUM GRY");
+
+                JLabel eyebrow = new JLabel("OVERVIEW  /  ASTRA CLIENT");
                 eyebrow.setForeground(CYAN);
                 eyebrow.setFont(new Font("Segoe UI", Font.BOLD, 10));
-                JLabel title = new JLabel("Witaj w ASTRA CLIENT.");
+
+                JLabel title = new JLabel("Witaj w ASTRA.");
                 title.setForeground(TEXT);
-                title.setFont(new Font("Segoe UI", Font.BOLD, 26));
-                JLabel subtitle = new JLabel("Wybierz wersję Minecrafta i przygotuj swoją konfigurację.");
+                title.setFont(new Font("Segoe UI", Font.BOLD, 29));
+
+                JLabel subtitle = new JLabel("Wszystko, czego potrzebujesz do swojej rozgrywki, w jednym miejscu.");
                 subtitle.setForeground(MUTED);
                 subtitle.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+
                 heading.add(eyebrow);
-                heading.add(Box.createVerticalStrut(7));
+                heading.add(Box.createVerticalStrut(9));
                 heading.add(title);
-                heading.add(Box.createVerticalStrut(5));
+                heading.add(Box.createVerticalStrut(6));
                 heading.add(subtitle);
                 add(heading, BorderLayout.NORTH);
 
-                JPanel center = new JPanel();
-                center.setOpaque(false);
-                center.setLayout(new BoxLayout(center, BoxLayout.Y_AXIS));
+                JPanel content = new JPanel();
+                content.setOpaque(false);
+                content.setLayout(new BoxLayout(content, BoxLayout.Y_AXIS));
 
-                GradientPanel hero = new GradientPanel();
+                HeroPanel hero = new HeroPanel();
                 hero.setLayout(new BorderLayout(20, 10));
-                hero.setBorder(new EmptyBorder(25, 27, 25, 27));
-                hero.setPreferredSize(new Dimension(650, 270));
-                hero.setMaximumSize(new Dimension(Integer.MAX_VALUE, 270));
+                hero.setBorder(new EmptyBorder(26, 28, 26, 28));
+                hero.setPreferredSize(new Dimension(700, 285));
+                hero.setMaximumSize(new Dimension(Integer.MAX_VALUE, 285));
 
                 JPanel copy = new JPanel();
                 copy.setOpaque(false);
                 copy.setLayout(new BoxLayout(copy, BoxLayout.Y_AXIS));
-                JLabel tag = new JLabel("ASTRA  /  MINECRAFT");
-                tag.setForeground(new Color(196, 220, 255));
-                tag.setFont(new Font("Segoe UI", Font.BOLD, 10));
-                JLabel heroTitle = new JLabel("<html><div style='width:310px'>Gotowy na<br>nową rozgrywkę?</div></html>");
-                heroTitle.setForeground(Color.WHITE);
+
+                JLabel badge = new JLabel("  ASTRA LAUNCHER  •  PREVIEW  ");
+                badge.setOpaque(true);
+                badge.setBackground(new Color(34, 58, 91));
+                badge.setForeground(new Color(164, 202, 255));
+                badge.setFont(new Font("Segoe UI", Font.BOLD, 9));
+                badge.setBorder(new EmptyBorder(7, 2, 7, 2));
+                badge.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+                JLabel heroTitle = new JLabel("<html><div style='width:320px'>Jedno miejsce.<br>Wiele możliwości.</div></html>");
+                heroTitle.setForeground(TEXT);
                 heroTitle.setFont(new Font("Segoe UI", Font.BOLD, 29));
-                JLabel heroSub = new JLabel("<html><div style='width:320px'>Wybierz wydanie, a ASTRA przygotuje dla niego osobną konfigurację.</div></html>");
-                heroSub.setForeground(new Color(218, 230, 250));
+
+                JLabel heroSub = new JLabel("<html><div style='width:320px'>Wybierz wersję Minecrafta, przygotuj profil i miej swoje ustawienia zawsze pod ręką.</div></html>");
+                heroSub.setForeground(new Color(169, 184, 207));
                 heroSub.setFont(new Font("Segoe UI", Font.PLAIN, 12));
-                copy.add(tag);
-                copy.add(Box.createVerticalStrut(14));
+
+                JPanel miniStats = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+                miniStats.setOpaque(false);
+                JLabel statOne = miniStat("14 WYDAŃ");
+                JLabel statTwo = miniStat("3 SEKCJE");
+                JLabel statThree = miniStat("DARK UI");
+                miniStats.add(statOne);
+                miniStats.add(Box.createHorizontalStrut(9));
+                miniStats.add(statTwo);
+                miniStats.add(Box.createHorizontalStrut(9));
+                miniStats.add(statThree);
+
+                copy.add(badge);
+                copy.add(Box.createVerticalStrut(19));
                 copy.add(heroTitle);
-                copy.add(Box.createVerticalStrut(10));
+                copy.add(Box.createVerticalStrut(9));
                 copy.add(heroSub);
+                copy.add(Box.createVerticalStrut(19));
+                copy.add(miniStats);
                 hero.add(copy, BorderLayout.CENTER);
 
-                JPanel controls = new JPanel();
-                controls.setOpaque(false);
-                controls.setLayout(new BoxLayout(controls, BoxLayout.Y_AXIS));
-                JLabel selectedLabel = new JLabel("WYBRANA WERSJA");
-                selectedLabel.setForeground(new Color(221, 234, 255));
-                selectedLabel.setFont(new Font("Segoe UI", Font.BOLD, 9));
+                JPanel chooser = new JPanel();
+                chooser.setLayout(new BoxLayout(chooser, BoxLayout.Y_AXIS));
+                chooser.setBackground(new Color(10, 18, 32));
+                chooser.setBorder(BorderFactory.createCompoundBorder(
+                        BorderFactory.createLineBorder(new Color(43, 64, 94)),
+                        new EmptyBorder(17, 17, 17, 17)
+                ));
+                chooser.setPreferredSize(new Dimension(238, 220));
+                chooser.setMinimumSize(new Dimension(220, 220));
+                chooser.setMaximumSize(new Dimension(238, 220));
+
+                JLabel chooserEyebrow = new JLabel("GAME CONFIGURATION");
+                chooserEyebrow.setForeground(MUTED);
+                chooserEyebrow.setFont(new Font("Segoe UI", Font.BOLD, 9));
+
+                JLabel chooserTitle = new JLabel("Wybierz wersję");
+                chooserTitle.setForeground(TEXT);
+                chooserTitle.setFont(new Font("Segoe UI", Font.BOLD, 17));
+
+                JLabel versionLabel = new JLabel("WERSJA MINECRAFT");
+                versionLabel.setForeground(new Color(147, 164, 190));
+                versionLabel.setFont(new Font("Segoe UI", Font.BOLD, 9));
+
                 styleCombo(versionPicker);
-                versionPicker.setPreferredSize(new Dimension(205, 40));
-                versionPicker.setMaximumSize(new Dimension(205, 40));
+                versionPicker.setPreferredSize(new Dimension(200, 39));
+                versionPicker.setMaximumSize(new Dimension(Integer.MAX_VALUE, 39));
                 versionPicker.setAlignmentX(Component.LEFT_ALIGNMENT);
                 versionPicker.addActionListener(event -> {
                     VersionInfo selected = (VersionInfo) versionPicker.getSelectedItem();
@@ -367,46 +433,123 @@ public final class LauncherApp {
                         chooseVersion(selected);
                     }
                 });
-                RoundedButton launch = new RoundedButton("URUCHOM MINECRAFT", true);
-                launch.setPreferredSize(new Dimension(205, 46));
-                launch.setMaximumSize(new Dimension(205, 46));
+
+                RoundedButton launch = new RoundedButton("URUCHOM MINECRAFT   →", true);
+                launch.setPreferredSize(new Dimension(200, 43));
+                launch.setMaximumSize(new Dimension(Integer.MAX_VALUE, 43));
                 launch.setAlignmentX(Component.LEFT_ALIGNMENT);
                 launch.addActionListener(event -> {
-                    footerStatus.setText("PODGLĄD  /  URUCHAMIANIE GRY NIE JEST JESZCZE DOSTĘPNE");
+                    footerStatus.setText("PREVIEW  /  URUCHAMIANIE GRY W PRZYGOTOWANIU");
                     JOptionPane.showMessageDialog(
                             LauncherFrame.this,
-                            "To jest pierwsza wersja interfejsu ASTRA CLIENT.\\n\\nUruchamianie Minecrafta nie jest jeszcze podłączone. Następny etap to logowanie Microsoft i instalator gry.",
-                            "ASTRA CLIENT — PREVIEW",
+                            "Launcher ASTRA jest w wersji preview.\\n\\nLogowanie Microsoft i uruchamianie Minecrafta zostaną dodane w kolejnym etapie.",
+                            "ASTRA CLIENT",
                             JOptionPane.INFORMATION_MESSAGE
                     );
                 });
-                JLabel planned = new JLabel("WERSJA PLANOWANA");
-                planned.setForeground(new Color(220, 231, 251));
-                planned.setFont(new Font("Segoe UI", Font.BOLD, 9));
-                controls.add(selectedLabel);
-                controls.add(Box.createVerticalStrut(8));
-                controls.add(versionPicker);
-                controls.add(Box.createVerticalStrut(16));
-                controls.add(launch);
-                controls.add(Box.createVerticalStrut(9));
-                controls.add(planned);
-                hero.add(controls, BorderLayout.EAST);
 
-                center.add(hero);
-                center.add(Box.createVerticalStrut(18));
+                JLabel availability = new JLabel("●  INSTALATOR W PRZYGOTOWANIU");
+                availability.setForeground(new Color(226, 179, 105));
+                availability.setFont(new Font("Segoe UI", Font.BOLD, 8));
 
-                JPanel cards = new JPanel(new GridLayout(1, 2, 14, 0));
+                chooser.add(chooserEyebrow);
+                chooser.add(Box.createVerticalStrut(8));
+                chooser.add(chooserTitle);
+                chooser.add(Box.createVerticalStrut(19));
+                chooser.add(versionLabel);
+                chooser.add(Box.createVerticalStrut(7));
+                chooser.add(versionPicker);
+                chooser.add(Box.createVerticalStrut(13));
+                chooser.add(launch);
+                chooser.add(Box.createVerticalStrut(11));
+                chooser.add(availability);
+                hero.add(chooser, BorderLayout.EAST);
+
+                content.add(hero);
+                content.add(Box.createVerticalStrut(17));
+
+                JPanel sectionHeader = new JPanel(new BorderLayout());
+                sectionHeader.setOpaque(false);
+                JLabel sectionTitle = new JLabel("TWOJE CENTRUM");
+                sectionTitle.setForeground(TEXT);
+                sectionTitle.setFont(new Font("Segoe UI", Font.BOLD, 11));
+                JLabel sectionInfo = new JLabel("STATUS PROJEKTU");
+                sectionInfo.setForeground(MUTED);
+                sectionInfo.setFont(new Font("Segoe UI", Font.BOLD, 9));
+                sectionHeader.add(sectionTitle, BorderLayout.WEST);
+                sectionHeader.add(sectionInfo, BorderLayout.EAST);
+                sectionHeader.setMaximumSize(new Dimension(Integer.MAX_VALUE, 20));
+                content.add(sectionHeader);
+                content.add(Box.createVerticalStrut(10));
+
+                JPanel cards = new JPanel(new GridLayout(1, 3, 12, 0));
                 cards.setOpaque(false);
-                cards.setMaximumSize(new Dimension(Integer.MAX_VALUE, 145));
-                cards.add(infoCard("01  /  KOMPATYBILNOŚĆ",
-                        "Wszystkie 14 wydań znajduje się obecnie na etapie planowania."));
-                cards.add(infoCard("02  /  NASTĘPNY ETAP",
-                        "Dodamy logowanie Microsoft, pobieranie plików gry i osobne profile wersji."));
-                center.add(cards);
-                center.add(Box.createVerticalGlue());
+                cards.setMaximumSize(new Dimension(Integer.MAX_VALUE, 112));
+                cards.add(metricCard("01", "WERSJE", "14", "wydań na liście"));
+                cards.add(metricCard("02", "INTERFEJS", "READY", "launcher preview"));
+                cards.add(metricCard("03", "KOMPATYBILNOŚĆ", "PLAN", "adaptery w budowie"));
+                content.add(cards);
+                content.add(Box.createVerticalStrut(15));
 
-                add(center, BorderLayout.CENTER);
+                JPanel note = new JPanel(new BorderLayout(10, 0));
+                note.setOpaque(false);
+                note.setBorder(BorderFactory.createCompoundBorder(
+                        BorderFactory.createMatteBorder(1, 0, 0, 0, LINE),
+                        new EmptyBorder(13, 2, 0, 2)
+                ));
+                JLabel noteMark = new JLabel("i");
+                noteMark.setHorizontalAlignment(SwingConstants.CENTER);
+                noteMark.setOpaque(true);
+                noteMark.setBackground(new Color(24, 43, 69));
+                noteMark.setForeground(CYAN);
+                noteMark.setFont(new Font("Segoe UI", Font.BOLD, 11));
+                noteMark.setPreferredSize(new Dimension(22, 22));
+                JLabel noteText = new JLabel("Wersje są widoczne w launcherze, ale żadna nie jest jeszcze oznaczona jako obsługiwana.");
+                noteText.setForeground(MUTED);
+                noteText.setFont(new Font("Segoe UI", Font.PLAIN, 10));
+                note.add(noteMark, BorderLayout.WEST);
+                note.add(noteText, BorderLayout.CENTER);
+                content.add(note);
+
+                add(content, BorderLayout.CENTER);
                 refreshVersion();
+            }
+
+            private JLabel miniStat(String text) {
+                JLabel label = new JLabel("  " + text + "  ");
+                label.setOpaque(true);
+                label.setBackground(new Color(19, 34, 55));
+                label.setForeground(new Color(168, 193, 225));
+                label.setFont(new Font("Segoe UI", Font.BOLD, 8));
+                label.setBorder(new EmptyBorder(6, 3, 6, 3));
+                return label;
+            }
+
+            private JPanel metricCard(String number, String title, String value, String detail) {
+                JPanel card = new JPanel();
+                card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
+                card.setBackground(PANEL);
+                card.setBorder(BorderFactory.createCompoundBorder(
+                        BorderFactory.createLineBorder(LINE),
+                        new EmptyBorder(13, 15, 12, 15)
+                ));
+
+                JLabel top = new JLabel(number + "  /  " + title);
+                top.setForeground(MUTED);
+                top.setFont(new Font("Segoe UI", Font.BOLD, 8));
+                JLabel main = new JLabel(value);
+                main.setForeground(TEXT);
+                main.setFont(new Font("Segoe UI", Font.BOLD, 18));
+                JLabel sub = new JLabel(detail);
+                sub.setForeground(MUTED);
+                sub.setFont(new Font("Segoe UI", Font.PLAIN, 9));
+
+                card.add(top);
+                card.add(Box.createVerticalStrut(8));
+                card.add(main);
+                card.add(Box.createVerticalStrut(2));
+                card.add(sub);
+                return card;
             }
 
             private void refreshVersion() {
@@ -716,8 +859,8 @@ public final class LauncherApp {
         }
     }
 
-    private static final class GradientPanel extends JPanel {
-        private GradientPanel() {
+    private static final class HeroPanel extends JPanel {
+        private HeroPanel() {
             setOpaque(false);
         }
 
@@ -725,11 +868,20 @@ public final class LauncherApp {
         protected void paintComponent(Graphics graphics) {
             Graphics2D g = (Graphics2D) graphics.create();
             g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-            g.setPaint(new GradientPaint(0, 0, new Color(30, 70, 135),
-                    getWidth(), getHeight(), new Color(20, 142, 174)));
-            g.fillRoundRect(0, 0, getWidth(), getHeight(), 22, 22);
-            g.setColor(new Color(255, 255, 255, 18));
-            g.fillOval(getWidth() - 190, -100, 260, 260);
+            g.setPaint(new GradientPaint(0, 0, new Color(14, 25, 44),
+                    getWidth(), getHeight(), new Color(16, 37, 66)));
+            g.fillRoundRect(0, 0, getWidth(), getHeight(), 20, 20);
+
+            g.setColor(new Color(38, 77, 130, 45));
+            g.fillOval(getWidth() - 280, -155, 360, 360);
+            g.setColor(new Color(65, 137, 255, 18));
+            g.fillOval(getWidth() - 230, -105, 250, 250);
+
+            g.setColor(new Color(71, 132, 221, 100));
+            g.fillRoundRect(0, 22, 3, getHeight() - 44, 3, 3);
+
+            g.setColor(new Color(54, 80, 119, 130));
+            g.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 20, 20);
             g.dispose();
             super.paintComponent(graphics);
         }
