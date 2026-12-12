@@ -6,7 +6,7 @@ A modular Minecraft client and desktop launcher designed for independently maint
 
 ## Current launcher preview
 
-The desktop launcher currently includes:
+The current visual refresh is marked **REDESIGN 2.0 / BUILD 17** in the launcher window. The desktop launcher currently includes:
 
 - Dark navy interface with blue/cyan accents.
 - Navigation for Play, Versions, and Settings.
@@ -29,7 +29,7 @@ To download the launcher preview:
 1. Open the repository's Actions tab.
 2. Open the latest successful ASTRA CLIENT CI run.
 3. Find Artifacts at the bottom of the run page.
-4. Download astra-client-launcher-preview.
+4. Download ASTRA-CLIENT-REDESIGN-B17.
 5. Extract the ZIP and run the launcher script from its bin folder. The launcher is compiled for Java 8 compatibility and should run with the Java 8 runtime already installed on older Windows setups.
 
 For a local Gradle build, run: gradle clean build :launcher:distZip
