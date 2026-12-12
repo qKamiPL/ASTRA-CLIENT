@@ -4,6 +4,7 @@ plugins {
 
 application {
     mainClass = 'pl.astraclient.launcher.LauncherApp'
+    applicationName = 'ASTRA-CLIENT-REDESIGN-B17'
     applicationDefaultJvmArgs = ['-Dfile.encoding=UTF-8']
 }
 
@@ -17,7 +18,7 @@ sourceSets {
 }
 
 tasks.named('jar') {
-    archiveBaseName = 'astra-client-launcher'
+    archiveBaseName = 'ASTRA-CLIENT-REDESIGN-B17'
     manifest {
         attributes 'Main-Class': application.mainClass.get()
     }
