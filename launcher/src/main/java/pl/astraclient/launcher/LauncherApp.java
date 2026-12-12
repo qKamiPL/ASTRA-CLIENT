@@ -209,7 +209,7 @@ public final class LauncherApp {
             addNavigation(sidebar, "⌂", "PLAY", "home");
             addNavigation(sidebar, "▤", "VERSIONS", "versions");
             addNavigation(sidebar, "⚙", "SETTINGS", "settings");
-            navButtons.get(0).setSelected(true);
+            navButtons.get(0).setNavSelected(true);
 
             sidebar.add(Box.createVerticalGlue());
 
@@ -740,7 +740,7 @@ public final class LauncherApp {
             setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         }
 
-        private void setSelected(boolean selected) {
+        private void setNavSelected(boolean selected) {
             this.selected = selected;
             setForeground(selected ? WHITE : MUTED);
             repaint();
