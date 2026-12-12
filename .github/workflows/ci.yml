@@ -41,7 +41,7 @@ jobs:
       - name: Upload launcher package
         uses: actions/upload-artifact@v4
         with:
-          name: astra-client-launcher-preview
-          path: launcher/build/distributions/*.zip
+          name: ASTRA-CLIENT-REDESIGN-B17
+          path: launcher/build/distributions/ASTRA-CLIENT-REDESIGN-B17*.zip
           if-no-files-found: error
           retention-days: 14
